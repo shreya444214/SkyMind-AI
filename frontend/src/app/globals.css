@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Leaflet map container custom styles */
+.leaflet-container {
+  background: #0c1b33 !important;
+  font-family: inherit;
+  z-index: 1;
+}
+
+/* Custom dark styling for Leaflet popups */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 0.75rem !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 8px 8px 0 0 !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #f1f5f9 !important;
+}
+
+@theme inline {
+  /* Qatar Airways-inspired colors */
+  --color-burgundy: #8D1B3D;
+  --color-burgundy-light: #a82550;
+  --color-burgundy-dark: #6e1530;
+  --color-gold: #C5A871;
+  --color-gold-light: #d4be93;
+  --color-gold-dark: #a88d5a;
+  --color-midnight: #0C1B33;
+  --color-navy: #1a1a2e;
+  --color-slate-dark: #16213e;
+  --color-surface: #0f172a;
+  --color-surface-light: #1e293b;
+  --color-muted: #94a3b8;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Fonts */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ──────────────────────────────────────
+   Smooth scrolling & base
+   ────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0C1B33;
+  color: #f1f5f9;
+  font-family: var(--font-body);
+}
+
+/* ──────────────────────────────────────
+   Selection color
+   ────────────────────────────────────── */
+::selection {
+  background-color: #8D1B3D;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #8D1B3D;
+  color: #ffffff;
+}
+
+/* ──────────────────────────────────────
+   Custom scrollbar
+   ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C1B33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b #0C1B33;
+}
+
+/* ──────────────────────────────────────
+   Glassmorphism utilities
+   ────────────────────────────────────── */
+.glass {
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ──────────────────────────────────────
+   Gradient utilities
+   ────────────────────────────────────── */
+.gradient-primary {
+  background: linear-gradient(135deg, #8D1B3D 0%, #0C1B33 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #C5A871 0%, #a88d5a 50%, #C5A871 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #8D1B3D 0%, #C5A871 50%, #d4be93 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ──────────────────────────────────────
+   Glow effect
+   ────────────────────────────────────── */
+.glow {
+  box-shadow:
+    0 0 15px rgba(141, 27, 61, 0.3),
+    0 0 45px rgba(141, 27, 61, 0.1);
+}
+
+.glow-gold {
+  box-shadow:
+    0 0 15px rgba(197, 168, 113, 0.3),
+    0 0 45px rgba(197, 168, 113, 0.1);
+}
+
+/* ──────────────────────────────────────
+   Animations
+   ────────────────────────────────────── */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-count {
+  animation: count-up 0.6s ease-out forwards;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* ──────────────────────────────────────
+   Utility: Hero starfield particles
+   ────────────────────────────────────── */
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.starfield .star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(197, 168, 113, 0.6);
+  border-radius: 50%;
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ──────────────────────────────────────
+   Grid overlay for hero
+   ────────────────────────────────────── */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ──────────────────────────────────────
+   Card hover glow transition
+   ────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 20px rgba(141, 27, 61, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(141, 27, 61, 0.3);
+}
+
+/* ──────────────────────────────────────
+   Button base
+   ────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #8D1B3D 0%, #a82550 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 0 20px rgba(197, 168, 113, 0.3),
+    0 0 40px rgba(141, 27, 61, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: rgba(30, 41, 59, 0.3);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  border-color: rgba(197, 168, 113, 0.5);
+  background: rgba(30, 41, 59, 0.5);
+  box-shadow: 0 0 15px rgba(197, 168, 113, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ──────────────────────────────────────
+   Input styling
+   ────────────────────────────────────── */
+.input-field {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.input-field::placeholder {
+  color: #64748b;
+}
+
+.input-field:focus {
+  border-color: rgba(141, 27, 61, 0.5);
+  box-shadow: 0 0 0 3px rgba(141, 27, 61, 0.15);
+}
